@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment</title>
+</head>
+<body>
+
+<h2>Buy Product</h2>
+<button onclick="payNow()">Pay ₹500</button>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+async function payNow() {
+  try {
+    console.log("Button clicked ✅");
+
+    const res = await fetch("http://localhost:5001/api/payment/create-order", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ amount: 500 })
+    });
+
+    const data = await res.json();
+
+    console.log("ORDER DATA:", data);
+
+   const options = {
+  key: "rzp_test_SblyLsaNYUDywS", // your real key
+
+  amount: data.amount,
+  currency: "INR",
+  name: "SecureShopAI",
+  description: "Test Payment",
+
+  order_id: data.id,
+
+  handler: function (response) {
+    alert("Payment Successful ✅");
+    console.log(response);
+  },
+
+  prefill: {
+    name: "Mayank Singh",
+    email: "test@example.com",
+    contact: "9999999999"
+  },
+
+  theme: {
+    color: "#3399cc"
+  }
+};
+    const rzp = new Razorpay(options);
+    rzp.open();
+
+  } catch (error) {
+    console.log("ERROR:", error);
+    alert("Something went wrong ❌");
+  }
+}
+</script>
+
+</body>
+</html>
