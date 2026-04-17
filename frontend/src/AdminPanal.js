@@ -10,12 +10,12 @@ function AdminPanel() {
   const [sellers, setSellers] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  const [form, setForm] = useState({
+  /*const [form, setForm] = useState({
     name: "",
     price: "",
     image: "",
     category: ""
-  });
+  });*/
 
   // 🔐 ADMIN PROTECTION
   useEffect(() => {
