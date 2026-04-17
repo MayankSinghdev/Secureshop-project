@@ -81,14 +81,14 @@ function AdminPanel() {
   // =========================
   // 🟢 HANDLE INPUT
   // =========================
-  const handleChange = (e) => {
+ /* const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  };*/
 
   // =========================
   // 🟢 ADD PRODUCT
   // =========================
-  const handleAddProduct = async () => {
+ /* const handleAddProduct = async () => {
     if (!form.name || !form.price || !form.image) {
       return alert("Fill all fields ❌");
     }
@@ -110,12 +110,12 @@ function AdminPanel() {
       console.log(err);
       alert("Error ❌");
     }
-  };
+  };*/
 
   // =========================
   // 🟢 DELETE PRODUCT
   // =========================
-  const handleDeleteProduct = async (id) => {
+  /*const handleDeleteProduct = async (id) => {
     try {
       await fetch(`http://localhost:5001/api/products/${id}`, {
         method: "DELETE"
@@ -125,7 +125,7 @@ function AdminPanel() {
     } catch (err) {
       console.log(err);
     }
-  };
+  };*/
 
   // =========================
   // 🔥 UPDATE ORDER STATUS
